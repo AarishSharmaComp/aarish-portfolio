@@ -1,15 +1,87 @@
-# Aarish portfolio
+# Personal Portfolio Website
 
-This folder contains the Framer export adapted to run from its own site root. It keeps the exported Framer runtime, CMS data, fonts, and image assets, and uses local routes for Home, Projects, Nyaya Setu, CostPilot, Clean Route, and Contact.
+Welcome to my personal portfolio! This repository contains the source code for my portfolio website, where I showcase my projects, technical skills, experience, and journey as a developer.
 
-## Preview locally
+## 🚀 About Me
 
-From this folder, run:
+I'm a Computer Science undergraduate passionate about software development, problem-solving, cloud technologies, and building practical solutions through technology.
 
-```sh
-python3 -m http.server 8000
+I enjoy exploring new technologies and developing projects that combine software engineering, automation, and AI.
+
+## ✨ Features
+
+- **About Me:** Introduction and background.
+- **Projects:** Showcase of selected development projects.
+- **Technical Skills:** Programming languages, frameworks, and tools.
+- **Experience:** Development journey and achievements.
+- **Contact:** Ways to connect and collaborate.
+- **Responsive Design:** Optimized for different screen sizes.
+
+## 🛠️ Tech Stack
+
+Update this section according to the technologies used in the project.
+
+- **Frontend:** [HTML, CSS, JavaScript / React]
+- **Styling:** [Tailwind CSS / CSS]
+- **Deployment:** [Vercel / Netlify / Other]
+- **Version Control:** Git & GitHub
+
+## 📂 Project Structure
+
+```text
+portfolio/
+├── public/
+├── src/
+│   ├── assets/
+│   ├── components/
+│   ├── pages/
+│   └── styles/
+├── package.json
+└── README.md
 ```
 
-Then open `http://localhost:8000/`. Serve the folder over HTTP so the browser can load the Framer ES modules.
+*Note: Update the structure to reflect the actual project.*
 
-The source archive supplied for this copy is `site-export-1796455941032.zip`.
+## ⚙️ Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone YOUR_REPOSITORY_URL
+```
+
+### 2. Navigate to the project
+
+```bash
+cd portfolio
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Start the development server
+
+```bash
+npm run dev
+```
+
+Open the local URL displayed in your terminal to view the website.
+
+## 🌐 Live Demo
+
+[Visit My Portfolio](YOUR_DEPLOYED_WEBSITE_URL)
+
+## 📬 Connect With Me
+
+- **GitHub:** https://github.com/AarishSharmaComp
+- **LinkedIn:** https://www.linkedin.com/in/aarish-sharma-dev/
+- **LeetCode:** https://leetcode.com/u/aarishcomp/
+
+---
+
+⭐ If you find this project interesting, feel free to explore the repository!
+
+**Built with passion and curiosity.**

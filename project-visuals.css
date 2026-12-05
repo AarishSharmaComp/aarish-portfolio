@@ -1,0 +1,375 @@
+/* Animated project artwork recreated from the supplied portfolio visuals. */
+.pma-art {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: inherit;
+  color: #f4eee7;
+  font-family: "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+  opacity: 0;
+  transition: filter .45s ease, transform .45s cubic-bezier(.2,.8,.2,1);
+  will-change: opacity, transform;
+}
+.pma-art.is-visible { animation: pma-enter .75s cubic-bezier(.2,.7,.2,1) both; }
+.pma-stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  overflow: hidden;
+  transform: translate(-50%, -50%);
+  container-type: inline-size;
+}
+.pma-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: .19;
+  background-image: linear-gradient(#ffffff24 1px, transparent 1px), linear-gradient(90deg, #ffffff24 1px, transparent 1px);
+  background-size: clamp(30px, 4vw, 42px) clamp(30px, 4vw, 42px);
+  pointer-events: none;
+}
+.pma-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(transparent 60%, #07080835);
+  pointer-events: none;
+}
+.pma-label, .pma-caption {
+  position: absolute;
+  z-index: 4;
+  left: 4%;
+  right: 4%;
+  color: #fff0e4c7;
+  font-size: clamp(6px, .8cqi, 9px);
+  font-weight: 400;
+  letter-spacing: .14em;
+  line-height: 1.4;
+  pointer-events: none;
+}
+.pma-label { top: 4%; }
+.pma-caption { bottom: 4%; text-align: right; }
+.pma-route {
+  background: radial-gradient(ellipse at 68% 20%, #9bb18d55, transparent 34%), linear-gradient(135deg, #455849, #111815 77%);
+}
+.pma-route svg {
+  position: absolute;
+  z-index: 1;
+  inset: 4% 0;
+  width: 100%;
+  height: 92%;
+  overflow: visible;
+}
+.pma-street, .pma-route-line { fill: none; stroke: #e7e9df48; stroke-width: 1.2; stroke-dasharray: 4 7; }
+.pma-route-line {
+  stroke: #b5ebc2;
+  stroke-width: 3;
+  stroke-dasharray: 5 8;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 8px #b5ebc277);
+  animation: pma-route-flow 15s linear infinite;
+}
+.pma-pin {
+  position: absolute;
+  z-index: 3;
+  top: 28%;
+  right: 14%;
+  width: clamp(12px, 1.7cqi, 17px);
+  aspect-ratio: 1;
+  border: 3px solid #fff2e5;
+  border-radius: 50%;
+  background: #ff684d;
+  box-shadow: 0 0 0 7px #ff684828;
+  animation: pma-pin-pulse 3.4s ease-in-out infinite;
+}
+.pma-cost {
+  background: radial-gradient(ellipse at 64% 19%, #ff8a6955, transparent 36%), linear-gradient(135deg, #6d3329, #171515 75%);
+}
+.pma-dashboard {
+  position: absolute;
+  z-index: 1;
+  left: 13%;
+  right: 13%;
+  top: 22%;
+  bottom: 21%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(12px, 3.2%, 28px);
+  border: 1px solid #ffffff32;
+  background: #0c0f0fed;
+  box-shadow: 0 18px 45px #0005;
+}
+.pma-dashboard small { color: #ff9870; font-size: clamp(6px, .9cqi, 9px); letter-spacing: .12em; }
+.pma-dashboard b { margin: 3.5% 0 2.4%; font-family: Inter, Arial, sans-serif; font-size: clamp(11px, 5cqi, 48px); line-height: 1.08; font-weight: 500; letter-spacing: -.045em; }
+.pma-dashboard > span { color: #aaa39a; font-size: clamp(5px, .8cqi, 8px); letter-spacing: .08em; }
+.pma-chart { width: 100%; height: 34%; min-height: 34px; margin-top: auto; overflow: visible; }
+.pma-chart-line { fill: none; stroke: #ff8d6d; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(0 0 4px #ff8d6d55); animation: pma-chart-draw 2.4s .25s cubic-bezier(.2,.7,.2,1) forwards; }
+.pma-chart-point { fill: #ff9c78; transform-box: fill-box; transform-origin: center; animation: pma-point-pulse 2.8s ease-in-out infinite; }
+.pma-nyaya {
+  background: radial-gradient(ellipse at 62% 18%, #dfc1905c, transparent 37%), linear-gradient(135deg, #65533d, #1b1915 75%);
+}
+.pma-doc-stack {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 50%;
+  width: min(56%, 560px);
+  height: 37%;
+  min-height: 90px;
+  animation: pma-document-float 7s ease-in-out infinite alternate;
+}
+.pma-doc-back {
+  position: absolute;
+  inset: -8% 4% 0 -8%;
+  background: #b7aa93;
+  box-shadow: 0 16px 38px #0005;
+  transform: rotate(-8deg);
+}
+.pma-doc-front {
+  position: absolute;
+  inset: 0;
+  padding: clamp(7px, 3.2cqi, 28px);
+  background: #e4ddcf;
+  color: #2b271f;
+  box-shadow: 0 15px 40px #0006;
+  transform: rotate(3deg);
+  transition: box-shadow .5s ease, transform .5s ease;
+}
+.pma-doc-mark {
+  display: inline-grid;
+  width: clamp(18px, 3cqi, 36px);
+  aspect-ratio: 1;
+  margin-right: 2.5%;
+  place-items: center;
+  background: #292c28;
+  color: #eee3cf;
+  font-size: clamp(9px, 1.25cqi, 13px);
+  vertical-align: middle;
+}
+.pma-doc-front b { font-family: Inter, Arial, sans-serif; font-size: clamp(10px, 2.2cqi, 22px); font-weight: 600; letter-spacing: -.04em; vertical-align: middle; }
+.pma-doc-front small { display: block; margin: 4% 0 5%; color: #777065; font-size: clamp(5px, .9cqi, 9px); letter-spacing: .06em; }
+.pma-doc-front i { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #b2aa9b; padding-top: 3%; color: #716b5e; font-size: clamp(5px, .8cqi, 9px); font-style: normal; }
+.pma-doc-front em { color: #47754b; font-style: normal; }
+.pma-doc-seal {
+  position: absolute;
+  z-index: 2;
+  right: -11%;
+  bottom: -15%;
+  display: grid;
+  width: clamp(30px, 6cqi, 68px);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid #e2d1ae;
+  border-radius: 50%;
+  color: #eee1c4;
+  font: clamp(9px, 1.2cqi, 15px) "SFMono-Regular", Menlo, monospace;
+  transform: rotate(-12deg);
+}
+a:hover .pma-art { filter: saturate(1.12) brightness(1.04); transform: translateY(-3px) scale(1.005); }
+a:hover .pma-doc-front { box-shadow: 0 22px 48px #0008; transform: rotate(1deg) translateY(-2px); }
+a:hover .pma-route .pma-pin { animation-duration: 1.8s; }
+@keyframes pma-enter { from { opacity: 0; filter: blur(2px); } to { opacity: 1; filter: blur(0); } }
+@keyframes pma-route-flow { to { stroke-dashoffset: -80; } }
+@keyframes pma-pin-pulse { 0%, 100% { box-shadow: 0 0 0 6px #ff684820; } 50% { box-shadow: 0 0 0 13px #ff684800; } }
+@keyframes pma-chart-draw { to { stroke-dashoffset: 0; } }
+@keyframes pma-point-pulse { 0%, 100% { opacity: .62; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.25); } }
+@keyframes pma-document-float { from { transform: translate(-50%, -50%) rotate(1deg); } to { transform: translate(-50%, -53%) rotate(-1deg); } }
+@media (max-width: 700px) {
+  .pma-dashboard { left: 10%; right: 10%; top: 21%; bottom: 20%; padding: 4%; }
+  .pma-dashboard b { font-size: clamp(16px, 5vw, 25px); }
+  .pma-doc-stack { width: min(65%, 420px); height: 40%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pma-art, .pma-art.is-visible { opacity: 1; animation: none; transition: none; }
+  .pma-route-line, .pma-pin, .pma-chart-line, .pma-chart-point, .pma-doc-stack { animation: none; }
+  a:hover .pma-art { transform: none; }
+  a:hover .pma-doc-front { transform: rotate(3deg); }
+}
+
+/* Project detail pages: readable copy, balanced metadata, and matching hero art. */
+html.pma-project-detail.pma-detail-nyaya-setu { --pma-detail-accent: #d8c295; --pma-detail-copy: #e4ddd0; }
+html.pma-project-detail.pma-detail-costpilot { --pma-detail-accent: #ff9274; --pma-detail-copy: #e1d5d0; }
+html.pma-project-detail.pma-detail-clean-route { --pma-detail-accent: #b5ebc2; --pma-detail-copy: #d6e0d9; }
+html.pma-project-detail .framer-5rdobp { gap: 40px !important; }
+html.pma-project-detail .framer-17ygwxe {
+  width: 280px !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  column-gap: 18px !important;
+  row-gap: 24px !important;
+}
+html.pma-project-detail .framer-17ygwxe [data-framer-name="Category 1"] .framer-text {
+  word-break: normal !important;
+  overflow-wrap: normal !important;
+  hyphens: none !important;
+}
+.pma-detail-overview {
+  grid-column: 1 / -1;
+  max-width: 280px;
+  margin-top: 14px;
+  padding-top: 19px;
+  border-top: 1px solid #ffffff27;
+}
+.pma-detail-overview > span {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--pma-detail-accent, #ff7151);
+  font: 11px/1.4 "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: .15em;
+}
+.pma-detail-overview p {
+  margin: 0;
+  color: var(--pma-detail-copy, #ded8d0);
+  font: 17px/1.58 Inter, Arial, sans-serif;
+  letter-spacing: -.02em;
+}
+html.pma-project-detail [data-framer-name="Problem"] p.framer-text:not([class*="styles-preset"]),
+html.pma-project-detail [data-framer-name="What we did"] p.framer-text:not([class*="styles-preset"]),
+html.pma-project-detail [data-framer-name="The outcome"] p.framer-text:not([class*="styles-preset"]) {
+  color: var(--pma-detail-copy, #ded8d0) !important;
+  font-size: 17px !important;
+  line-height: 1.65 !important;
+  letter-spacing: -.01em;
+}
+html.pma-project-detail [data-framer-name="The outcome"] a,
+html.pma-project-detail [data-framer-name="The outcome"] a .framer-text {
+  color: var(--pma-detail-accent, #ff7151) !important;
+  text-decoration-color: currentColor;
+  text-underline-offset: 3px;
+}
+html.pma-project-detail [data-framer-name="Image"].pma-detail-hero > [data-framer-name$="Frame"] { display: none !important; }
+html.pma-project-detail [data-framer-name="Image"].pma-detail-hero > .pma-art { z-index: 2; }
+html.pma-project-detail .pma-detail-hero:hover .pma-art { filter: saturate(1.1) brightness(1.035); }
+@media (max-width: 900px) {
+  html.pma-project-detail .framer-17ygwxe {
+    width: min(100%, 360px) !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: 22px !important;
+  }
+  .pma-detail-overview { max-width: 100%; }
+}
+@media (max-width: 700px) {
+  .pma-detail-overview p { font-size: 15px; line-height: 1.6; }
+  html.pma-project-detail [data-framer-name="Problem"] p.framer-text:not([class*="styles-preset"]),
+  html.pma-project-detail [data-framer-name="What we did"] p.framer-text:not([class*="styles-preset"]),
+  html.pma-project-detail [data-framer-name="The outcome"] p.framer-text:not([class*="styles-preset"]) {
+    font-size: 16px !important;
+  }
+}
+
+/* Six technical skill cards: a quiet lift and coral highlight on pointer hover. */
+html:not(.pma-project-detail) [data-framer-name="Technical toolkit"] [data-framer-name="Technical skills grid"] > [data-framer-name="Programming"],
+html:not(.pma-project-detail) [data-framer-name="Technical toolkit"] [data-framer-name="Technical skills grid"] > [data-framer-name="Backend"],
+html:not(.pma-project-detail) [data-framer-name="Technical toolkit"] [data-framer-name="Technical skills grid"] > [data-framer-name="Frontend"],
+html:not(.pma-project-detail) [data-framer-name="Technical toolkit"] [data-framer-name="Technical skills grid"] > [data-framer-name="Databases"],
+html:not(.pma-project-detail) [data-framer-name="Technical toolkit"] [data-framer-name="Technical skills grid"] > [data-framer-name="Cloud & DevOps"],
+html:not(.pma-project-detail) [data-framer-name="Technical toolkit"] [data-framer-name="Technical skills grid"] > [data-framer-name="Applied AI"] {
+  position: relative;
+  overflow: hidden;
+  outline: 1px solid transparent;
+  outline-offset: -1px;
+  transition: transform .42s cubic-bezier(.2,.8,.2,1), background-color .38s ease, box-shadow .42s ease, outline-color .38s ease;
+  will-change: transform;
+}
+html:not(.pma-project-detail) [data-framer-name="Technical toolkit"] [data-framer-name="Technical skills grid"] > [data-framer-name="Programming"]::before,
+html:not(.pma-project-detail) [data-framer-name="Technical toolkit"] [data-framer-name="Technical skills grid"] > [data-framer-name="Backend"]::before,
+html:not(.pma-project-detail) [data-framer-name="Technical toolkit"] [data-framer-name="Technical skills grid"] > [data-framer-name="Frontend"]::before,
+html:not(.pma-project-detail) [data-framer-name="Technical toolkit"] [data-framer-name="Technical skills grid"] > [data-framer-name="Databases"]::before,
+html:not(.pma-project-detail) [data-framer-name="Technical toolkit"] [data-framer-name="Technical skills grid"] > [data-framer-name="Cloud & DevOps"]::before,
+html:not(.pma-project-detail) [data-framer-name="Technical toolkit"] [data-framer-name="Technical skills grid"] > [data-framer-name="Applied AI"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 0 0, rgba(255, 71, 25, .11), transparent 66%);
+  opacity: 0;
+  transition: opacity .42s ease;
+}
+html:not(.pma-project-detail) [data-framer-name="Technical toolkit"] [data-framer-name="Technical skills grid"] > [data-framer-name="Programming"]::after,
+html:not(.pma-project-detail) [data-framer-name="Technical toolkit"] [data-framer-name="Technical skills grid"] > [data-framer-name="Backend"]::after,
+html:not(.pma-project-detail) [data-framer-name="Technical toolkit"] [data-framer-name="Frontend"]::after,
+html:not(.pma-project-detail) [data-framer-name="Technical toolkit"] [data-framer-name="Technical skills grid"] > [data-framer-name="Databases"]::after,
+html:not(.pma-project-detail) [data-framer-name="Technical toolkit"] [data-framer-name="Cloud & DevOps"]::after,
+html:not(.pma-project-detail) [data-framer-name="Technical skills grid"] > [data-framer-name="Applied AI"]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 24px;
+  right: 24px;
+  z-index: 2;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, #ff4719, rgba(255, 71, 25, .08));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .42s cubic-bezier(.2,.8,.2,1);
+}
+html:not(.pma-project-detail) [data-framer-name="Technical skills grid"] > [data-framer-name] > [data-framer-name="Skill category"],
+html:not(.pma-project-detail) [data-framer-name="Technical skills grid"] > [data-framer-name] > [data-framer-name="Skill heading"],
+html:not(.pma-project-detail) [data-framer-name="Technical skills grid"] > [data-framer-name] > [data-framer-name="Tools"] {
+  position: relative;
+  z-index: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  html:not(.pma-project-detail) [data-framer-name="Technical toolkit"] [data-framer-name="Technical skills grid"] > [data-framer-name="Programming"]:hover,
+  html:not(.pma-project-detail) [data-framer-name="Technical toolkit"] [data-framer-name="Technical skills grid"] > [data-framer-name="Backend"]:hover,
+  html:not(.pma-project-detail) [data-framer-name="Technical toolkit"] [data-framer-name="Technical skills grid"] > [data-framer-name="Frontend"]:hover,
+  html:not(.pma-project-detail) [data-framer-name="Technical toolkit"] [data-framer-name="Technical skills grid"] > [data-framer-name="Databases"]:hover,
+  html:not(.pma-project-detail) [data-framer-name="Technical toolkit"] [data-framer-name="Technical skills grid"] > [data-framer-name="Cloud & DevOps"]:hover,
+  html:not(.pma-project-detail) [data-framer-name="Technical skills grid"] > [data-framer-name="Applied AI"]:hover {
+    z-index: 3;
+    transform: translateY(-7px) !important;
+    background-color: #15181c !important;
+    outline-color: rgba(255, 71, 25, .34);
+    box-shadow: 0 18px 38px rgba(0, 0, 0, .28), 0 0 24px rgba(255, 71, 25, .07);
+  }
+  html:not(.pma-project-detail) [data-framer-name="Technical toolkit"] [data-framer-name="Technical skills grid"] > [data-framer-name="Programming"]:hover::before,
+  html:not(.pma-project-detail) [data-framer-name="Technical toolkit"] [data-framer-name="Technical skills grid"] > [data-framer-name="Backend"]:hover::before,
+  html:not(.pma-project-detail) [data-framer-name="Technical toolkit"] [data-framer-name="Technical skills grid"] > [data-framer-name="Frontend"]:hover::before,
+  html:not(.pma-project-detail) [data-framer-name="Technical skills grid"] > [data-framer-name="Databases"]:hover::before,
+  html:not(.pma-project-detail) [data-framer-name="Technical toolkit"] [data-framer-name="Technical skills grid"] > [data-framer-name="Cloud & DevOps"]:hover::before,
+  html:not(.pma-project-detail) [data-framer-name="Technical skills grid"] > [data-framer-name="Applied AI"]:hover::before { opacity: 1; }
+  html:not(.pma-project-detail) [data-framer-name="Technical toolkit"] [data-framer-name="Technical skills grid"] > [data-framer-name="Programming"]:hover::after,
+  html:not(.pma-project-detail) [data-framer-name="Technical toolkit"] [data-framer-name="Technical skills grid"] > [data-framer-name="Backend"]:hover::after,
+  html:not(.pma-project-detail) [data-framer-name="Technical toolkit"] [data-framer-name="Technical skills grid"] > [data-framer-name="Frontend"]:hover::after,
+  html:not(.pma-project-detail) [data-framer-name="Technical skills grid"] > [data-framer-name="Databases"]:hover::after,
+  html:not(.pma-project-detail) [data-framer-name="Technical toolkit"] [data-framer-name="Technical skills grid"] > [data-framer-name="Cloud & DevOps"]:hover::after,
+  html:not(.pma-project-detail) [data-framer-name="Technical skills grid"] > [data-framer-name="Applied AI"]:hover::after { transform: scaleX(1); }
+  html:not(.pma-project-detail) [data-framer-name="Technical skills grid"] > [data-framer-name] [data-framer-name="Skill category"] .framer-text {
+    transition: color .35s ease;
+  }
+  html:not(.pma-project-detail) [data-framer-name="Technical skills grid"] > [data-framer-name]:hover [data-framer-name="Skill category"] .framer-text {
+    --framer-text-color: #ff7652 !important;
+    color: #ff7652 !important;
+  }
+  html:not(.pma-project-detail) [data-framer-name="Technical skills grid"] > [data-framer-name="Programming"] [data-framer-name="Skill heading"],
+  html:not(.pma-project-detail) [data-framer-name="Technical skills grid"] > [data-framer-name="Backend"] [data-framer-name="Skill heading"],
+  html:not(.pma-project-detail) [data-framer-name="Technical skills grid"] > [data-framer-name="Frontend"] [data-framer-name="Skill heading"],
+  html:not(.pma-project-detail) [data-framer-name="Technical skills grid"] > [data-framer-name="Databases"] [data-framer-name="Skill heading"],
+  html:not(.pma-project-detail) [data-framer-name="Technical skills grid"] > [data-framer-name="Cloud & DevOps"] [data-framer-name="Skill heading"],
+  html:not(.pma-project-detail) [data-framer-name="Technical skills grid"] > [data-framer-name="Applied AI"] [data-framer-name="Skill heading"] {
+    transition: transform .42s cubic-bezier(.2,.8,.2,1);
+  }
+  html:not(.pma-project-detail) [data-framer-name="Technical skills grid"] > [data-framer-name]:hover [data-framer-name="Skill heading"] { transform: translateX(5px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not(.pma-project-detail) [data-framer-name="Technical skills grid"] > [data-framer-name] { transition-duration: .01ms !important; }
+  html:not(.pma-project-detail) [data-framer-name="Technical skills grid"] > [data-framer-name]::before,
+  html:not(.pma-project-detail) [data-framer-name="Technical skills grid"] > [data-framer-name]::after,
+  html:not(.pma-project-detail) [data-framer-name="Technical skills grid"] > [data-framer-name] [data-framer-name="Skill heading"] { transition-duration: .01ms !important; }
+  html:not(.pma-project-detail) [data-framer-name="Technical skills grid"] > [data-framer-name]:hover { transform: none !important; }
+}
+
+
+/* Suppress template and creator badges if the exported runtime adds them back. */
+#__framer-badge-container,
+.__framer-badge,
+footer [data-framer-name="404"] { display: none !important; }

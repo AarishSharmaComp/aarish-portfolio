@@ -1,29 +1,15 @@
-# Developer Portfolio
+# Aarish portfolio
 
-Foundation for a personal developer portfolio built with Next.js, TypeScript, and Tailwind CSS.
+This folder contains the Framer export adapted to run from its own site root. It keeps the exported Framer runtime, CMS data, fonts, and image assets, and uses local routes for Home, Projects, Nyaya Setu, CostPilot, Clean Route, and Contact.
 
-## Development
+## Preview locally
 
-```bash
-npm install
-npm run dev
+From this folder, run:
+
+```sh
+python3 -m http.server 8000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in a browser.
+Then open `http://localhost:8000/`. Serve the folder over HTTP so the browser can load the Framer ES modules.
 
-## Available scripts
-
-- `npm run dev` starts the development server.
-- `npm run build` creates a production build.
-- `npm run start` serves the production build.
-- `npm run lint` runs ESLint.
-- `npm run format` formats supported files with Prettier.
-- `npm run format:check` checks formatting without changing files.
-
-## Structure
-
-- `src/app` contains App Router routes and global styles.
-- `src/components/layout` contains site-wide layout components.
-- `src/components/ui` contains reusable UI primitives.
-- `src/lib` contains typed application data and domain helpers.
-- `src/types` contains shared TypeScript types.
+The source archive supplied for this copy is `site-export-1796455941032.zip`.
